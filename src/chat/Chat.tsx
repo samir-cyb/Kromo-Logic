@@ -7,6 +7,7 @@ import { WHATSAPP_DISPLAY } from '../siteConfig';
 import { whatsappLink } from '../send';
 import { fixedAnswer, known, limit, matchQuestion, topics, wantsBangla } from './guide.js';
 import './chat.css';
+import Request from './Request';
 
 function Bot({ id }: { id: string }) {
   return <svg className="kl-bot" viewBox="0 0 64 64" aria-hidden="true" fill="none">
@@ -37,7 +38,7 @@ function Reply({ turn, close }: { turn: Turn; close: () => void }) {
   const path = service ? '/services#' + topic : project ? '/software/' + topic : entry.path!;
   const message = service ? [service.description[i], service.note?.[i] || service.example[i]].join(' ')
     : project ? project.description[i] : (bn ? entry.bn : entry.en);
-  const contact = path === '/contact';
+  const contact = path === '/contact' && !['meeting','deal'].includes(topic);
   const link = contact ? (bn ? 'যোগাযোগ করুন' : 'Contact the team')
     : service ? service.title[i] : project ? (bn ? 'কাজটা দেখুন' : 'View project')
     : path === '/services' ? (bn ? 'সব সেবা' : 'All services')
@@ -45,7 +46,7 @@ function Reply({ turn, close }: { turn: Turn; close: () => void }) {
     : path === '/clients' ? (bn ? 'আমাদের গ্রাহক' : 'Our clients') : (bn ? 'আমাদের পরিচয়' : 'About us');
   return <div className="kl-answer" lang={bn ? 'bn' : 'en'}>
     {turn.answer || message}
-    <a href={hrefFor(path)} onClick={close}>{link}<ArrowUpRight size={15}/></a>
+    {topic !== 'meeting' && topic !== 'deal' && <a href={hrefFor(path)} onClick={close}>{link}<ArrowUpRight size={15}/></a>}
     {contact && topic !== 'private' && <a href={whatsappLink(bn ? 'হ্যালো, কাজ নিয়ে কথা বলতে চাই।' : 'Hello Kromo Logic, I’d like to discuss a project.')} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}<ArrowUpRight size={15}/></a>}
   </div>;
 }
@@ -145,7 +146,7 @@ export default function Chat() {
       <div className="kl-shell">
         <div className="kl-heading">
           <Bot id="kl-panel-paint"/>
-          <div><strong id="kl-chat-title">Kromo Logic</strong><span>{t('Virtual assistant', 'আপনার সহকারী')}</span></div>
+          <div><strong id="kl-chat-title">Kromix · Kromo Logic</strong><span>{t('Virtual assistant', 'আপনার সহকারী')}</span></div>
           <button type="button" onClick={clear} aria-label={t('Clear chat', 'কথা মুছুন')} title={t('Clear chat', 'কথা মুছুন')}><RotateCcw size={18}/></button>
           <button type="button" onClick={close} aria-label={t('Close chat', 'বন্ধ করুন')}><X size={23}/></button>
         </div>
@@ -159,6 +160,7 @@ export default function Chat() {
             <Reply turn={turn} close={close}/>
           </div>)}
           {waiting && <><div className="kl-question" dir="auto">{waiting}</div><div className="kl-thinking">{t('Checking our information…', 'দেখে বলছি…')}</div></>}
+          <Request topic={turns.at(-1)?.topic} question={turns.at(-1)?.question} open={open}/>
         </div>
         <div className="kl-bottom">
           <form onSubmit={event => { event.preventDefault(); void ask(draft); field.current?.focus(); }}>

@@ -8,6 +8,7 @@ const instructions = [
   'For price or delivery requests choose quote. Never estimate. For a request to speak with a human choose contact.',
   'Also write a direct conversational answer in the requested language using only facts from the selected topic. Use 1-3 short sentences. Ask at most one relevant follow-up. No URLs, numbers, invented capabilities, names, commitments or advice.',
   'For Banglish use simple Bengali script. For one founder select their individual topic. Never infer employee count. For software onboarding select startSoftware. For unsupported questions select unknown with an empty answer.',
+  'You are Kromix. Clarify the business goal, scope, budget or deadline with one useful question. Never accept, promise, send, book or claim team approval. Select meeting for scheduling and deal for negotiations. For uncertainty use unknown. The visitor can send a separate request to the team. Never ask for contact details in chat.',
   ...ids.map(id => id + ' — ' + topics[id].en),
 ].join('\n');
 
@@ -90,7 +91,7 @@ export default async function chat(req, res) {
     if (topics[topic].path === '/contact' || ['team','samir','shezan','headcount','clients'].includes(topic)) {
       return reply(topic, 'gemini');
     }
-    const unsafe = /[<>@০-৯0-9$৳]|https?:|www\.|\w\.\w|guarantee|promise|taka|টাকা|নিশ্চয়তা|গ্যারান্টি|samir|shezan|সামির|শেজান/i;
+    const unsafe = /approved|agreed|confirmed|booked|scheduled|deal accepted|sent to|চূড়ান্ত|নিশ্চিত করেছি|রাজি আছি|পাঠিয়েছি|[<>@০-৯0-9$৳]|https?:|www\.|\w\.\w|guarantee|promise|taka|টাকা|নিশ্চয়তা|গ্যারান্টি|samir|shezan|সামির|শেজান/i;
     if (typeof answer !== 'string' || !answer.trim() || answer.length > 450 || unsafe.test(answer) ||
         (language === 'Bangla' && !/[\u0980-\u09ff]/.test(answer))) return reply(topic, 'gemini');
     return res.status(200).json({ topic, source: 'gemini', answer: answer.trim() });

@@ -1,0 +1,18 @@
+.kx { margin-top: 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.kx-card { padding: 14px; border-radius: 16px; border: 1px solid #29617f; background: #0b2639; }
+.kx form,.kx label { display: grid; min-width: 0; gap: 6px; }
+.kx form { gap: 12px; }
+.kx-card p { margin: 6px 0; color: #d3e7f4; white-space: pre-line; }
+.kx-card small { font-size: 13px; color: #b3d2e5; }
+.kx a { color: #7ee3ff; }
+.kx-actions,.kx-times { display: flex; gap: 6px; flex-wrap: wrap; }
+.kl-chat .kx button { border: 1px solid #427996; border-radius: 18px; padding: 8px 11px; color: #91e4ff; gap: 5px; font-weight: 600; }
+.kl-chat .kx button:hover, .kl-chat .kx button[type=submit] { background:#78dfff; color:#022238; }
+.kl-chat .kx button:disabled { opacity: .55; }
+.kl-chat .kx :is(textarea,select,input) { color-scheme:dark; font: inherit; font-size:16px; width:100%; min-width:0; color:#f3fcff; background:#061926; border:1px solid #37647e; padding:8px; border-radius:10px; box-sizing:border-box; }
+.kl-chat .kx :is(textarea,select,input):focus { outline: 2px solid #65cdee; }
+.kx-times { display:grid; grid-template-columns: minmax(0, 1fr) 94px; }
+.kl-chat .kl-prompts { gap:5px; margin-top:10px; flex-direction:row; flex-wrap:wrap; }
+.kl-chat .kl-prompts button { padding:7px 10px; }
+.kx [role=alert] { color:#ffdaaa; }
+.kl-shell:has(.kx-card form) .kl-bottom {display:none} .kl-chat:has(.kx-card form) {height:min(660px,calc(var(--chat-height,100dvh) - 2 * var(--gap) - env(safe-area-inset-bottom)))} .kl-feed:has(.kx-card form) > :not(.kx-card) {display:none}

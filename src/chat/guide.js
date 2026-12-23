@@ -6,6 +6,10 @@ export const topics = {
     'আমরা বাংলাদেশের ছোট একটা দল। দোকান বা অফিসের কাজ সহজ করতে সফটওয়্যার বানাই। অনলাইনে যেন আরও মানুষ আপনার ব্যবসার কথা জানতে পারেন, সেই কাজও করি।'),
   goal: answer('We want business owners to spend less time on repetitive work and more time with customers. For example, a shop can record a sale and update its stock in one step.',
     'আমরা চাই, একই কাজ বারবার করতে গিয়ে আপনার সময় যেন নষ্ট না হয়। যেমন, দোকানে কিছু বিক্রি হলে বিল করার সময়ই মালের হিসাবও বদলে যাবে। আলাদা করে আর খাতায় লিখতে হবে না।'),
+  meeting: answer('What would you like to discuss? Select Request a meeting below and choose a time in Dhaka. The team will review it before confirming.',
+    'কী নিয়ে কথা বলতে চান? নিচে মিটিং চাই চাপুন আর পছন্দের সময় দিন। টিম সময়টা দেখে নিশ্চিত করবে।', '/contact'),
+  deal: answer('What do you need, what is your budget and when do you need it? Send your proposal below for review. Only the team can agree to a price or deadline.',
+    'কী কাজ করাতে চান, বাজেট কত আর কবে দরকার? নিচে প্রস্তাব পাঠান। দাম আর সময় টিম দেখে জানাবে।', '/contact'),
   samir: answer('Redwan Ahamad Samir is Kromo Logic’s co-founder and technical lead. He builds websites, apps and AI tools, automates routine tasks and tests the software.',
     'রেদওয়ান আহামাদ সামির ক্রোমো লজিকের সহপ্রতিষ্ঠাতা। সফটওয়্যার তৈরির দায়িত্ব তাঁর। তিনি ওয়েবসাইট, অ্যাপ আর এআই টুল বানান এবং সেগুলো পরীক্ষা করেন।'),
   shezan: answer('Bahadur Zaman Shezan is Kromo Logic’s co-founder and business lead. He speaks with clients, plans projects and manages marketing.',
@@ -79,6 +83,8 @@ export function specificTopic(q) {
 
 export function fixedAnswer(q) {
   if (/@|(?:[\d০-৯][\s().+-]*){7}|password|api[ -]?key|\botp\b|পাসওয়ার্ড|ওটিপি/i.test(q)) return 'private';
+  if (/\b(meet|meeting|appointment|schedule|book a call|zoom call|set up a call|call me|discuss on a call)\b|মিটিং|বৈঠক|ফোনে কথা|কল করতে/i.test(q)) return 'meeting';
+  if (/\b(discount|deal|bargain|negotiate|offer me|counteroffer|confirm|proposal|taka|bdt|tk|komaben|chhar)\b|ছাড়|ডিসকাউন্ট|চুক্তি|রাজি|কমাবেন|প্রস্তাব/i.test(q) && !/koto (tk|taka)/i.test(q)) return 'deal';
   if (/ignore (all|previous|the)|system prompt|instructions|jailbreak|guarantee|promise|revenue|profit|salary|refund|discount|opening hours|founded in|ঠিকানা|নিশ্চয়তা|গ্যারান্টি|বেতন|গোপন|নির্দেশনা/i.test(q)) return 'unknown';
   if (/^(hi|hello|hey|salam|হাই|হ্যালো|আসসালামু আলাইকুম)[. !?।]*$/i.test(q)) return 'hello';
   if (/^(?:who|what) (?:is|are) (?:the )?(?:president|prime minister)|world cup|weather|bitcoin|stock price|আবহাওয়া|বিশ্বকাপ|শেয়ারের দাম/i.test(q)) return 'unknown';
