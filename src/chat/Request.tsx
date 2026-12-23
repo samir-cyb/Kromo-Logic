@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, MessagesSquare } from 'lucide-react';
 import { useLang } from '../i18n';
 import { whatsappLink } from '../send';
+import { serviceInfo } from '../catalog';
+import { brief, services, schedules, type ContextTurn } from './context.js';
 import './request.css';
 
 type Kind = 'meeting' | 'deal' | 'question';
@@ -21,7 +23,8 @@ async function request(data:object) {
   return result;
 }
 
-export default function Request({ topic, question, open }: {topic?:string;question?:string;open:boolean}) {
+export default function Request({ turns, open, reset }: {turns:ContextTurn[];open:boolean;reset:boolean}) {
+  const topic=turns.at(-1)?.topic;
   const {t,lang} = useLang();
   const [key,setKey] = useState(saved);
   const [kind,setKind] = useState<Kind|null>(null);
@@ -29,6 +32,10 @@ export default function Request({ topic, question, open }: {topic?:string;questi
   const [error,setError] = useState('');
   const [busy,setBusy] = useState(false);
   const [detail,setDetail] = useState('');
+  const [service,setService] = useState('other');
+  const [budget,setBudget] = useState('');
+  const [schedule,setSchedule] = useState('discuss');
+  const [name,setName] = useState('');
   const [contact,setContact] = useState('');
   const [date,setDate] = useState('');
   const [clock,setClock] = useState('10:00');
@@ -66,19 +73,30 @@ export default function Request({ topic, question, open }: {topic?:string;questi
     return ()=>{stopped=true;clearTimeout(timer);};
   },[open,key,pending]);
 
+  useEffect(()=>{
+    if (reset) {
+      setKind(null); setDetail(''); setName(''); setContact(''); setBudget('');
+      setDate(''); setSchedule('discuss'); setService('other');
+    }
+  },[reset]);
+
   function start(type: Kind) {
     setKind(type); setError('');
-    setDetail(topic==='private' ? '' : question || '');
+    const project = brief(turns);
+    setService(project.service);
+    setBudget(project.budget);
+    setDetail(topic==='private' ? '' : project.detail);
   }
   async function submit() {
     if (busy || !kind) return;
+    if (!/[\p{L}]/u.test(detail)) {setError('details');return;}
     const time = kind==='meeting' ? Date.parse(date+'T'+clock+':00+06:00') : null;
     if (kind==='meeting' && (!time || time<Date.now()+900000 || time>Date.now()+30*86400000)) {setError('time'); return;}
     setBusy(true); setError('');
     const id=crypto.randomUUID().replaceAll('-','');
     try {
-      await request({op:'submit',consent:true,kind,detail,contact,time,key:id});
-      remember(id); setKey(id); setContact(''); setDetail(''); setKind(null);
+      await request({op:'submit',consent:true,kind,detail,contact,time,key:id,service,budget:budget.trim(),schedule,name:name.trim()});
+      remember(id); setKey(id); setContact(''); setName(''); setSchedule('discuss'); setDate(''); setDetail(''); setKind(null);
       setDecision({state:'pending',kind,time:time||undefined});
     } catch (e) { setError(e instanceof Error ? e.message : 'offline'); }
     finally {setBusy(false);}
@@ -110,8 +128,24 @@ export default function Request({ topic, question, open }: {topic?:string;questi
           <option value="question">{t('Ask the team','টিমকে প্রশ্ন করুন')}</option>
         </select>
       </label>
-      <label>{t('Your request, budget or question','কী চান, বাজেট বা প্রশ্ন লিখুন')}
-        <textarea value={detail} required minLength={3} maxLength={700} rows={3} onChange={e=>setDetail(e.target.value)} />
+      <label>{t('Which service do you need?', 'কোন সেবা লাগবে?')}
+        <select value={service} onChange={e=>setService(e.target.value)}>
+          {Object.entries(services).map(([id,label])=><option key={id} value={id}>{lang==='en'?label:
+            serviceInfo[id]?.title[1] || (id==='marketing'?'অনলাইনে প্রচার':'অন্য কিছু বা এখনও ঠিক করিনি')}</option>)}
+        </select>
+      </label>
+      <div className="kx-row">
+        <label>{t('Budget (optional)','বাজেট (যদি ঠিক থাকে)')}
+          <input value={budget} maxLength={60} placeholder={t('e.g. 30,000 BDT','যেমন ৩০,০০০ টাকা')} onChange={e=>setBudget(e.target.value)}/>
+        </label>
+        <label>{t('Project timeline','কবে কাজ দরকার?')}
+          <select value={schedule} onChange={e=>setSchedule(e.target.value)}>
+            {Object.entries(schedules).map(([id,label],i)=><option key={id} value={id}>{t(label,['সময় নিয়ে সমস্যা নেই','যত তাড়াতাড়ি সম্ভব','দুই সপ্তাহে','এক মাসে','এক মাসের বেশি','কথা বলে ঠিক করব'][i])}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>{t('Project details · review before sending','কাজের বিবরণ · পাঠানোর আগে দেখে নিন')}
+        <textarea value={detail} required minLength={3} maxLength={700} rows={4} onChange={e=>setDetail(e.target.value)} />
       </label>
       {kind==='meeting' && <label>{t('Preferred time in Dhaka · next 30 days','বাংলাদেশ সময় · আগামী ৩০ দিনের মধ্যে')}
         <span className="kx-times"><input type="date" aria-label={t('Date','তারিখ')} required value={date} onChange={e=>setDate(e.target.value)}/>
@@ -119,11 +153,14 @@ export default function Request({ topic, question, open }: {topic?:string;questi
           {Array.from({length:48},(_,i)=>String(Math.floor(i/2)).padStart(2,'0')+(i%2?':30':':00')).map(x=><option key={x}>{x}</option>)}
         </select></span>
       </label>}
+      <label>{t('Name or business (optional)','আপনার বা ব্যবসার নাম (ঐচ্ছিক)')}
+        <input value={name} maxLength={70} onChange={e=>setName(e.target.value)}/>
+      </label>
       <label>{t('Your WhatsApp number or email','আপনার হোয়াটসঅ্যাপ নম্বর বা ইমেইল')}
-        <input required minLength={3} maxLength={100} value={contact} onChange={e=>setContact(e.target.value)} pattern="[^@\s]+@[^@\s]+\.[^@\s]+|[+0-9০-৯ ]{7,25}"/>
+        <input name="contact" required minLength={3} maxLength={100} value={contact} onChange={e=>setContact(e.target.value)} pattern="[^@\s]+@[^@\s]+\.[^@\s]+|[+0-9০-৯ ]{7,25}"/>
       </label>
       <small>{t('Send these details privately to our team on Telegram for review. Only the team can confirm.','এই তথ্য টেলিগ্রামে আমাদের টিমের কাছে যাবে। টিম রাজি হলে তবেই কাজ বা মিটিং চূড়ান্ত হবে।')}</small>
-      {error && <div role="alert">{error==='time'||error==='busy'?t('Choose a free time at least 15 minutes ahead within 30 days.','আগামী ৩০ দিনের মধ্যে অন্তত ১৫ মিনিট পরের অন্য সময় দিন।'):error==='limit'?t('Too many requests. Try later.','পরে আবার চেষ্টা করুন।'):t('Delivery not confirmed. Contact us on','পাঠানো নিশ্চিত হয়নি। যোগাযোগ করুন')} {fallback}</div>}
+      {error && <div role="alert">{error==='details'?t('Describe the work you need.','কী কাজ দরকার লিখুন।'):error==='time'||error==='busy'?t('Choose a free time at least 15 minutes ahead within 30 days.','আগামী ৩০ দিনের মধ্যে অন্তত ১৫ মিনিট পরের অন্য সময় দিন।'):error==='limit'?t('Too many requests. Try later.','পরে আবার চেষ্টা করুন।'):t('Delivery not confirmed. Contact us on','পাঠানো নিশ্চিত হয়নি। যোগাযোগ করুন')} {fallback}</div>}
       <div className="kx-actions"><button type="submit" disabled={busy}>{busy?t('Sending…','পাঠাচ্ছি…'):t('Send for review','অনুরোধ পাঠান')}</button>
         <button type="button" disabled={busy} onClick={()=>setKind(null)}>{t('Cancel','বাদ দিন')}</button></div>
     </form>}

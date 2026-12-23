@@ -1,6 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 
+import { services, schedules } from '../src/chat/context.js';
+
 const path = 'kromix/requests-v1.json';
 const day = 86400000;
 const slot = 1800000;
@@ -55,10 +57,14 @@ export function inbox(db = storage, send = telegram) {
   }
 
   async function submit(body, ip) {
-    const { kind, contact, detail, time, key } = body;
+    const { kind, contact, detail, time, key, service='other', schedule='discuss', budget='', name='' } = body;
+    const single = (s,n)=>typeof s==='string' && s.length<=n && !/[\p{Cc}\p{Cf}\u2028\u2029]/u.test(s);
+    if (typeof service!=='string' || !Object.hasOwn(services,service) ||
+        typeof schedule!=='string' || !Object.hasOwn(schedules,schedule) ||
+        !single(budget,60) || !single(name,70)) return 'invalid';
     if (typeof key !== 'string' || !validId.test(key) || body.consent !== true ||
         !['meeting','deal','question'].includes(kind) ||
-        typeof detail !== 'string' || detail.trim().length < 3 || detail.length > 700 ||
+        typeof detail !== 'string' || !/\p{L}/u.test(detail) || detail.trim().length < 3 || detail.length > 700 ||
         typeof contact !== 'string' || !/^[^\r\n]{3,100}$/.test(contact.trim()) ||
         /[\u0000-\u0008\u202a-\u202e\u2066-\u2069]/.test(contact+detail)) return 'invalid';
     const meeting = kind === 'meeting';
@@ -75,7 +81,10 @@ export function inbox(db = storage, send = telegram) {
     });
     if (saved !== 'ok') return saved;
     const label = meeting ? 'Meeting · 30 min · ' + nowBD(time) : kind==='deal' ? 'Deal request' : 'Customer question';
-    const text = ['Kromix · ' + label, 'Customer contact: ' + contact.trim(), 'Customer message (unverified):',
+    const text = ['Kromix · ' + label, 'Service: ' + services[service],
+      'Customer budget: ' + (budget.trim() || 'Not specified'), 'Timeline: ' + schedules[schedule],
+      ...(name.trim() ? ['Name / business: ' + name.trim()] : []),
+      'Customer contact: ' + contact.trim(), 'Project details (customer supplied):',
       detail.trim(), '—', meeting ? 'Confirm reserves this time for a call.' : kind==='deal' ? 'Approve accepts the proposed terms. Reply to counter.' : 'Reply to answer this question.',
       'Use Reply on this message to send a custom answer.'].join('\n');
     const buttons = [{text:'Decline',callback_data:'declined:'+id}];

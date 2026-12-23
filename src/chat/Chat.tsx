@@ -7,6 +7,7 @@ import { WHATSAPP_DISPLAY } from '../siteConfig';
 import { whatsappLink } from '../send';
 import { fixedAnswer, known, limit, matchQuestion, topics, wantsBangla } from './guide.js';
 import './chat.css';
+import { cleanHistory, followUp } from './context.js';
 import Request from './Request';
 
 function Bot({ id }: { id: string }) {
@@ -30,6 +31,17 @@ function Bot({ id }: { id: string }) {
 
 type Turn = { question: string; topic: string; answer?: string; bn: boolean };
 
+const memoryKey='kromix.chat.v1';
+function restore(): Turn[] {
+  try {
+    const data=JSON.parse(sessionStorage.getItem(memoryKey)||'[]');
+    if (!Array.isArray(data)) return [];
+    return data.slice(-40).filter(x=>known(x?.topic) && x.topic!=='private' &&
+      typeof x.question==='string' && fixedAnswer(x.question)!=='private' &&
+      typeof x.bn==='boolean' && (!x.answer || typeof x.answer==='string'));
+  } catch { return []; }
+}
+
 function Reply({ turn, close }: { turn: Turn; close: () => void }) {
   const { hrefFor } = useLang();
   const { topic, bn } = turn;
@@ -51,14 +63,19 @@ function Reply({ turn, close }: { turn: Turn; close: () => void }) {
   </div>;
 }
 
-async function resolveTopic(question: string, previous: string | undefined, signal: AbortSignal, bn: boolean): Promise<{ topic: string; answer?: string }> {
+async function resolveTopic(question: string, turns: Turn[], signal: AbortSignal, bn: boolean): Promise<{ topic: string; answer?: string }> {
+  const recent = cleanHistory(turns);
+  const contextual = followUp(question,recent,bn);
+  if (contextual) return contextual;
+  const history = recent.map(({question,topic,answer})=>({question,topic,answer:answer||''}));
+  const previous=history.at(-1)?.topic;
   const fixed = fixedAnswer(question);
   if (fixed) return { topic: fixed };
   if (location.protocol !== 'file:') {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, previous, bn }), signal,
+        body: JSON.stringify({ question, previous, history, bn }), signal,
       });
       if (response.ok) {
         const { topic, answer, source } = await response.json();
@@ -74,14 +91,34 @@ export default function Chat() {
   const { lang, t } = useLang();
   const panel = useRef<HTMLDialogElement>(null);
   const feed = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [turns, setTurns] = useState<Turn[]>(restore);
   const [waiting, setWaiting] = useState('');
 
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(()=>{
+    try {
+      if (turns.length) sessionStorage.setItem(memoryKey,JSON.stringify(turns.filter(turn=>turn.topic!=='private')));
+      else sessionStorage.removeItem(memoryKey);
+    } catch { /* Keep chat usable without storage. */ }
+  },[turns]);
+  useEffect(()=>{
+    const input=field.current;
+    if (!input || !open) return;
+    const resize=()=>{
+      const stream=feed.current;
+      const atBottom=stream && stream.scrollHeight-stream.scrollTop-stream.clientHeight<8;
+      input.style.height='auto';
+      input.style.height=input.scrollHeight+'px';
+      if (stream && atBottom) stream.scrollTop=stream.scrollHeight;
+    };
+    resize();
+    window.addEventListener('resize',resize);
+    return ()=>window.removeEventListener('resize',resize);
+  },[draft,open]);
   useEffect(() => {
     if (open && feed.current) feed.current.scrollTop = feed.current.scrollHeight;
   }, [turns, waiting, open]);
@@ -120,11 +157,11 @@ export default function Chat() {
     setWaiting(shown);
     if (!shortcut) setDraft('');
     const bn = lang === 'bn' || wantsBangla(question);
-    const result = shortcut ? { topic: shortcut } : await resolveTopic(question, turns.at(-1)?.topic, controller.signal, bn);
+    const result = shortcut ? { topic: shortcut } : await resolveTopic(question, turns, controller.signal, bn);
     window.clearTimeout(timer);
     if (pending.current !== controller) return;
     pending.current = null;
-    setTurns(old => [...old.slice(-19), { question: shown, ...result, bn }]);
+    setTurns(old => [...old.slice(-39), { question: shown, ...result, bn }]);
     setWaiting('');
   }
 
@@ -160,15 +197,21 @@ export default function Chat() {
             <Reply turn={turn} close={close}/>
           </div>)}
           {waiting && <><div className="kl-question" dir="auto">{waiting}</div><div className="kl-thinking">{t('Checking our information…', 'দেখে বলছি…')}</div></>}
-          <Request topic={turns.at(-1)?.topic} question={turns.at(-1)?.question} open={open}/>
+          <Request turns={turns} open={open} reset={turns.length===0}/>
         </div>
         <div className="kl-bottom">
           <form onSubmit={event => { event.preventDefault(); void ask(draft); field.current?.focus(); }}>
-            <input ref={field} value={draft} onChange={e => setDraft(e.target.value)} maxLength={limit} dir="auto" autoComplete="off"
+            <textarea rows={1} wrap="soft" ref={field}
+              onKeyDown={event=>{
+                if (event.key==='Enter' && !event.shiftKey && !event.nativeEvent.isComposing && !matchMedia('(pointer:coarse)').matches) {
+                  event.preventDefault();
+                  void ask(draft);
+                }
+              }} value={draft} onChange={e => setDraft(e.target.value)} maxLength={limit} dir="auto" autoComplete="off"
               aria-label={t('Your question', 'আপনার প্রশ্ন')} placeholder={t('Ask a question…', 'এখানে প্রশ্ন লিখুন…')}/>
             <button type="submit" disabled={!draft.trim() || !!waiting} aria-label={t('Send question', 'পাঠান')}><ArrowUp size={21}/></button>
           </form>
-          <small>{t('Questions may go to Gemini. Keep personal details out.', 'প্রশ্ন Gemini-তে যেতে পারে। ব্যক্তিগত তথ্য দেবেন না।')}</small>
+          <small>{t('Chat context may go to Gemini. Keep personal details out.', 'কথোপকথন Gemini-তে যেতে পারে। ব্যক্তিগত তথ্য দেবেন না।')}</small>
         </div>
       </div>
     </dialog>

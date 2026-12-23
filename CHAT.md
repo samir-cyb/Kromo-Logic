@@ -11,7 +11,7 @@ Deploy the website folder containing package.json, vercel.json, api/ and src/. K
 
 ## What gets sent
 
-The chat keeps up to 20 exchanges in page memory. Clear chat removes them. A typed question may go to Google Gemini with the previous topic ID and public guide. The widget never sends the full conversation, form fields or contact information from other parts of the site. Its filters catch some personal details but cannot detect all sensitive input.
+Up to 40 exchanges stay in sessionStorage in this tab across refreshes. Clear chat deletes them. A typed question can send the filtered history to the website API. Gemini receives up to eight recent turns plus a short project brief. The filter excludes recognized private messages but cannot detect every personal detail. Avoid typing secrets. A separate request form lets the visitor review and edit the service, budget, timeline, details and contact before sending to the team via Telegram. Its fields are excluded from Gemini. Clearing chat does not withdraw an already submitted request.
 
 Gemini selects a topic and can write a short answer from the public guide. Sensitive topics use reviewed wording and links always come from the site. Generated answers can still contain mistakes. A topic can still be misclassified. Unknown topics point visitors to the team. File previews, ordinary Vite without Functions and provider errors use keyword matching. The API limits requests per IP per warm instance. For cost control, also configure provider quotas and monitor usage.
 
@@ -19,4 +19,4 @@ Gemini selects a topic and can write a short answer from the public guide. Sensi
 
 - General replies, routing clues and local rules live in src/chat/guide.js. Keep them in sync with public information. Browser-only admin edits do not update the shared guide.
 - Service and project IDs must match src/catalog.ts and src/projectDetails.ts. Chat.tsx renders the corresponding public descriptions.
-- Run node --test scripts/chat.test.mjs and npm run build. Tests stub Gemini without consuming quota.
+- Run node --test scripts/chat.test.mjs scripts/context.test.mjs scripts/kromix.test.mjs and npm run build. Tests stub Gemini without consuming quota.

@@ -15,12 +15,17 @@ test('owner-only decisions, meeting conflicts, duplicate requests and custom ans
   const app=inbox({async read(){return {records:structuredClone(data)};},async save(r){data=r;}},
     async(method,body)=>{if(method==='sendMessage'){out.push(body);return {message_id:out.length};}});
   const one='a'.repeat(32),two='b'.repeat(32),three='c'.repeat(32);
-  const body={key:one,kind:'meeting',detail:'Discuss a new store',contact:'example@example.com',consent:true,time:Math.ceil(Date.now()/1800000)*1800000+3600000};
+  const body={key:one,kind:'meeting',detail:'Discuss a new store',name:'Store',service:'web',budget:'30000 BDT',schedule:'month',contact:'example@example.com',consent:true,time:Math.ceil(Date.now()/1800000)*1800000+3600000};
   assert.equal(await app.submit({...body,consent:false},'ip'),'invalid');
   assert.equal(await app.submit({...body,time:10},'ip'),'time');
   assert.equal(await app.submit(body,'ip'),'ok');
   assert.equal(await app.submit(body,'ip'),'duplicate');
   assert.equal(out.length,1);
+  assert.match(out[0].text,/Website & online store/);
+  assert.match(out[0].text,/30000 BDT/);
+  assert.match(out[0].text,/Within a month/);
+  assert.equal(await app.submit({...body,service:'__proto__'},'ip'),'invalid');
+  assert.equal(await app.submit({...body,budget:'fake\napproved'},'ip'),'invalid');
   assert.equal(await app.submit({...body,key:two},'ip'),'ok');
   assert.ok(!JSON.stringify(data).includes('example@example.com'));
   assert.equal(await app.status(three),null);

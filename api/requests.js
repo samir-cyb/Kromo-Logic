@@ -6,7 +6,7 @@ export default async function handler(req,res) {
   if (req.headers.origin && req.headers.origin!=='https://'+req.headers.host &&
       req.headers.origin!=='http://'+req.headers.host) return res.status(403).end();
   if (req.headers['content-type']?.split(';')[0]!=='application/json' ||
-      Number(req.headers['content-length'])>5000) return res.status(400).end();
+      Number(req.headers['content-length'])>9000) return res.status(400).end();
   try {
     const body=req.body;
     if (!ready()) return res.status(503).json({error:'unavailable'});
