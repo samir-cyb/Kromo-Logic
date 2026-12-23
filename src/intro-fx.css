@@ -1,0 +1,58 @@
+/* Extra layers for the opening sequence. Everything animated here uses transform or opacity. */
+.opening-intro.opening-intro.opening-fx-on { background: transparent; }
+/* The page underneath is not painted until just before the curtain lifts. */
+.site:has(> .opening-intro:not([data-primed])) > :not(.opening-intro) { visibility: hidden; }
+.opening-intro.opening-fx-on::before { display: none; }
+.opening-curtain { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(5, 1fr); }
+.opening-curtain > i { display: block; background: #061520; margin-right: -1px; will-change: transform; border-bottom: 2px solid #19b9e9; }
+.opening-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 75% 50%, #12486899, transparent 62%), radial-gradient(ellipse at 8% 108%, #0d5a8466, transparent 48%); }
+.opening-lines { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: space-evenly; pointer-events: none; }
+.opening-lines i { display: block; width: 1px; height: 100%; background: linear-gradient(transparent, #67bfe830 30%, #67bfe814 70%, transparent); transform-origin: 50% 40%; }
+.opening-spark-wrap { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; }
+.opening-spark-wrap > * { grid-area: 1 / 1; }
+.opening-spark { width: 168px; height: 152px; object-fit: contain; opacity: 0; }
+.opening-flare { width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(closest-side, #7fe3ff8c, #19b9e92e 55%, transparent); opacity: 0; }
+
+.opening-intro .opening-brand > span.opening-name { display: block; width: auto; height: auto; background: none; color: inherit; border-radius: 0; }
+.opening-intro.opening-fx-on .opening-line > .ow { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .12em; margin-bottom: -.12em; }
+.opening-intro.opening-fx-on .ow:not(:last-child) { margin-right: .22em; }
+.opening-intro.opening-fx-on .ow > span { display: inline-block; transform-origin: 0 100%; }
+.opening-intro .opening-copy h2 em.opening-line { display: block; }
+
+.opening-intro .opening-app-tabs { position: relative; }
+.opening-tab-line { position: absolute; left: 22px; bottom: -1px; width: 62px; height: 2px; background: #19a6de; transform-origin: left; transform: scaleX(0); }
+.opening-intro .opening-app-row { position: relative; }
+.opening-flash { position: absolute; inset: 3px -8px; border-radius: 8px; background: linear-gradient(90deg, #19b9e900, #19b9e966); transform-origin: left; opacity: 0; pointer-events: none; }
+.opening-intro .opening-save { overflow: hidden; }
+.opening-ripple { position: absolute; right: -40px; top: 50%; width: 220px; height: 220px; margin-top: -110px; border-radius: 50%; background: radial-gradient(closest-side, #8fe6ffb3, #8fe6ff00); transform: scale(0); opacity: 0; }
+.opening-sheen-clip { position: absolute; inset: 0; overflow: hidden; border-radius: 15px; pointer-events: none; z-index: 2; }
+.opening-sheen { position: absolute; top: -10%; bottom: -10%; left: -46%; width: 45%; background: linear-gradient(100deg, transparent, #bfeeff80 48%, transparent); }
+.opening-ping { position: absolute; right: -6px; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: #19b9e9; border: 3px solid #fcf8ff; }
+
+.opening-chart, .opening-orbit-chip { position: absolute; z-index: 4; opacity: 0; border: 1px solid #bdeaff59; background: linear-gradient(150deg, #1a5578f2, #0a2a42f5); box-shadow: inset 0 1px 0 #e4f6ff47, 0 20px 36px #00000052; color: #eaf8ff; }
+.opening-chart { left: -78px; bottom: -34px; width: 168px; padding: 12px; border-radius: 13px; }
+.opening-chart small { display: block; font-size: .56rem; color: #bfe6fb; }
+.opening-chart > div { display: flex; align-items: flex-end; gap: 7px; height: 56px; margin-top: 9px; }
+.opening-chart b { display: block; flex: 1; border-radius: 3px; background: linear-gradient(#7fdcff, #1788c2); transform-origin: bottom; }
+.opening-chart b:nth-child(1) { height: 28%; } .opening-chart b:nth-child(2) { height: 42%; } .opening-chart b:nth-child(3) { height: 36%; } .opening-chart b:nth-child(4) { height: 58%; } .opening-chart b:nth-child(5) { height: 74%; } .opening-chart b:nth-child(6) { height: 96%; }
+.opening-trend { position: absolute; left: 12px; right: 12px; bottom: 16px; width: calc(100% - 24px); height: 58px; overflow: visible; }
+.opening-trend path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.opening-orbit-chip { display: flex; align-items: center; gap: 8px; padding: 11px 15px; border-radius: 10px; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+.opening-orbit-chip svg { color: #7fdcff; }
+.chip-web { left: -64px; top: 64px; }
+.chip-soft { right: -58px; top: 150px; }
+.chip-market { right: 18px; bottom: -24px; }
+.opening-intro .opening-loose-card, .opening-intro .opening-workspace, .opening-intro .opening-scene { will-change: transform, opacity; }
+
+@media (max-width: 750px) {
+  .opening-spark { width: 122px; height: 110px; }
+  .opening-chart { left: -14px; bottom: -34px; width: 128px; padding: 9px; }
+  .opening-chart > div { height: 38px; margin-top: 7px; }
+  .opening-trend { height: 40px; bottom: 12px; }
+  .opening-orbit-chip { padding: 8px 10px; font-size: .62rem; gap: 6px; }
+  .chip-web { left: -14px; top: 46px; }
+  .chip-soft { right: -12px; top: 116px; }
+  .chip-market { right: 0; bottom: -18px; }
+  .opening-tab-line { left: 15px; width: 56px; }
+}
+@media (max-height: 500px) and (min-width: 600px) { .opening-chart { display: none; } }

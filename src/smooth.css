@@ -1,0 +1,16 @@
+/* Smoothness overrides. Loaded last. */
+html { scroll-behavior: auto; }
+.site .site-header { background: #07131ec4; backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); box-shadow: inset 0 1px 0 #d8f2ff1c, 0 14px 34px #02070b59; view-transition-name: site-header; }
+@media (max-width: 900px) {
+  /* The open menu sits inside the header, so it needs a solid surface of its own. */
+  .site .site-header:has(nav.is-open) { background: #07131e; }
+  .site-header nav { background: #0a1d2a; }
+}
+#main:focus { outline: none; }
+::view-transition-old(root) { animation: page-out .18s ease-in both; }
+::view-transition-new(root) { animation: page-in .34s cubic-bezier(.16,1,.3,1) both; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+/* Skip layout and paint work for sections that are far off screen. */
+.reviews-section { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.device-loading { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: .75rem; }

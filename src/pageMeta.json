@@ -1,0 +1,33 @@
+{
+  "home": {
+    "title": "Web, App & Marketing Agency in Bangladesh",
+    "description": "Kromo Logic builds online stores, mobile apps and business software in Bangladesh. Get help with order tracking, automation and digital marketing in Bangla or English.",
+    "bn": {"title": "বাংলাদেশে ওয়েবসাইট, অ্যাপ ও অনলাইন প্রচার", "description": "অনলাইনে দোকান খুলতে চান? Kromo Logic ওয়েবসাইট আর অ্যাপ বানায়। বিক্রির হিসাব রাখা আর নতুন ক্রেতা পেতেও সাহায্য করে।"}
+  },
+  "services": {
+    "title": "Software Development, Testing & Online Marketing",
+    "description": "Compare websites, apps, inventory software, AI assistants, software testing, Facebook ads and SEO. See examples of each service and what your business gets.",
+    "bn": {"title": "ওয়েবসাইট, সফটওয়্যার ও বিজ্ঞাপনের সেবা", "description": "অনলাইনে অর্ডার নিতে, দোকানের হিসাব রাখতে বা বিজ্ঞাপন দিতে চান? কোন কাজে আমরা কীভাবে সাহায্য করি, উদাহরণ দিয়ে দেখুন।"}
+  },
+  "software": {
+    "title": "Website, App & Business Software Portfolio",
+    "description": "Explore five Kromo Logic projects, from the Design Source website to the Tablemint restaurant ordering system. See screenshots, features and live demos.",
+    "bn": {"title": "আমাদের বানানো ওয়েবসাইট, অ্যাপ ও সফটওয়্যার", "description": "ফোনে খাবার অর্ডার করা থেকে অফিসের কাজের হিসাব রাখা পর্যন্ত আমাদের বানানো পাঁচটি কাজের ছবি দেখুন। চাইলে খুলেও দেখতে পারেন।"}
+  },
+  "clients": {
+    "title": "Businesses We Work With | Design Source & Aeon Home",
+    "description": "Meet Design Source and Aeon Home. See how an interior design company shows its work online and how an IT team keeps track of daily projects.",
+    "bn": {"title": "যাঁদের সঙ্গে কাজ করি | Design Source ও Aeon Home", "description": "Design Source কীভাবে ঘর সাজানোর ছবি দেখায় আর Aeon Home কীভাবে অফিসের কাজের হিসাব রাখে, জেনে নিন।"}
+  },
+  "about": {
+    "title": "Meet the Kromo Logic Founders in Bangladesh",
+    "description": "Meet Redwan Ahamad Samir and Bahadur Zaman Shezan. Learn who builds your software, who handles marketing and how the team plans costs and delivery with you.",
+    "bn": {"title": "সামির ও শেজানের সঙ্গে পরিচিত হোন", "description": "সামির আর শেজান মিলে Kromo Logic শুরু করেছেন। আপনার কাজ নিয়ে কার সঙ্গে কথা বলবেন আর কীভাবে কাজ শুরু হবে, জেনে নিন।"}
+  },
+  "contact": {
+    "title": "Contact Kromo Logic About Your Project",
+    "description": "Tell Kromo Logic about your business in Bangla or English. Send a WhatsApp message about a website, app, software project or advertising campaign.",
+    "bn": {"title": "ওয়েবসাইট, অ্যাপ বা প্রচার নিয়ে কথা বলুন", "description": "আপনার নাম লিখুন। কী করতে চান, বাংলায় বা ইংরেজিতে লিখে WhatsApp দিয়ে আমাদের পাঠান।"}
+  },
+  "admin": {"title": "Admin", "description": "Local content admin."}
+}

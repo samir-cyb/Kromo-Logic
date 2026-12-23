@@ -1,0 +1,48 @@
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger,useGSAP);
+import { ArrowRight, ArrowUpRight, Check, Code2, FileText, LayoutDashboard, MessageSquare, Pause, Play, Quote, Rocket, Send, Users, Workflow } from 'lucide-react';
+import type { Content } from './store';
+import { hrefFor, safeWebsite } from './navigation';
+
+export function ServiceShowcase(){return <div className="service-showcase"><div className="showcase-copy"><h3>One idea.<br/>Connected tools.</h3><p>A website brings the enquiry. Your software saves the details. Your team knows what to do next.</p><a className="simple-link" href={hrefFor('/contact')}>Plan your solution <ArrowUpRight size={18}/></a></div><div className="workflow-demo" aria-label="Example workflow"><div className="workflow-hover tilt-card"><div className="workflow-window workflow-enquiry"><div className="mini-window-title"><MessageSquare size={16}/>Customer enquiry</div><p>“I need a website for my shop.”</p><div className="demo-field">Name <span>Customer</span></div><div className="demo-field">Service <span>Online shop</span></div><span className="demo-send">Send enquiry <Send size={14}/></span></div></div><div className="workflow-connection"><ArrowRight size={22}/></div><div className="workflow-hover tilt-card"><div className="workflow-window workflow-saved"><div className="mini-window-title"><LayoutDashboard size={16}/>Your business tools</div><div className="saved-icon"><Check size={26}/></div><strong>Enquiry saved</strong><span className="demo-status"><Users size={14}/>Your team gets an update</span><div className="demo-task"><Check size={13}/>Details in one place</div><div className="demo-task"><Check size={13}/>Ready to follow up</div></div></div><small>Example workflow</small></div></div>;}
+
+const stages=[
+ {title:'Tell us your problem',text:'Share what you do and what is taking too much time.',icon:MessageSquare,deliverable:'A clear project brief',items:['Your business','Your main problem','What you need']},
+ {title:'Get a clear plan',text:'We agree on the features, price, and timeline before we build.',icon:FileText,deliverable:'An agreed plan',items:['Features & scope','Cost & timeline','Your approval']},
+ {title:'Build and test',text:'You see the progress. We test the work with you.',icon:Code2,deliverable:'A working solution',items:['Regular previews','Testing together','Your feedback']},
+ {title:'Launch and support',text:'We help your team start using it and plan any support you need.',icon:Rocket,deliverable:'Ready for everyday work',items:['Go live','Team handover','Support plan']}
+];
+export function ProgressSteps(){
+ const root=useRef<HTMLDivElement>(null),scrollStep=useRef(0);const [active,setActive]=useState(0);
+ useGSAP(()=>{const element=root.current!,media=gsap.matchMedia();media.add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.from(element.querySelectorAll('.build-step'),{y:24,opacity:.7,stagger:.09,duration:.8,ease:'expo.out',scrollTrigger:{trigger:element,start:'top 85%',once:true}});
+  ScrollTrigger.create({trigger:element,start:'top 75%',end:'bottom 35%',onUpdate:self=>{scrollStep.current=Math.min(3,Math.floor(self.progress*4));setActive(scrollStep.current);}});
+  gsap.fromTo(element.querySelectorAll('.process-route-trace'),{strokeDashoffset:1000},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:element,start:'top 75%',end:'bottom 35%',scrub:.7}});
+  const packet=gsap.fromTo(element.querySelectorAll('.process-route-packet'),{strokeDashoffset:0},{strokeDashoffset:-1000,duration:7,repeat:-1,ease:'none',paused:true});let visible=false;
+  const sync=()=>packet.paused(!visible||document.hidden);const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});observer.observe(element);document.addEventListener('visibilitychange',sync);
+  return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);};
+ });return()=>media.revert();},{scope:root});
+ const route='M0 45 C65 45 85 12 166 12 S265 45 333 45 S430 78 500 78 S598 45 666 45 S765 12 833 12 S935 45 1000 45';
+ const vertical='M40 0 C40 65 14 85 14 166 S40 265 40 333 S66 430 66 500 S40 598 40 666 S14 765 14 833 S40 935 40 1000';
+ return <div className="process-experience" ref={root}><div className="process-now" aria-hidden="true"><span className="process-now-dot"/><span>Step {active+1} of 4</span><strong>{stages[active].title}</strong><ArrowRight size={16}/></div><div className="work-steps enhanced-steps live-steps">
+  <svg className="process-route route-desktop" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">{['base','trace','packet'].map(type=><path d={route} pathLength="1000" className={`process-route-${type}`} key={type}/>)}</svg>
+  <svg className="process-route route-mobile" viewBox="0 0 80 1000" preserveAspectRatio="none" aria-hidden="true">{['base','trace','packet'].map(type=><path d={vertical} pathLength="1000" className={`process-route-${type}`} key={type}/>)}</svg>
+  {stages.map(({title,text,icon:Icon,deliverable,items},i)=><article className={`build-step ${active===i?'step-active':''}`} key={title} onPointerEnter={()=>setActive(i)} onPointerLeave={()=>setActive(scrollStep.current)}><div className="step-hover tilt-card"><div className="step-top"><span className="step-number">0{i+1}</span><span className="step-icon"><Icon size={26}/></span></div><h3>{title}</h3><p>{text}</p><div className="step-deliverable"><strong>{deliverable}</strong>{items.map(item=><span key={item}><Check size={13}/>{item}</span>)}</div></div></article>)}
+ </div></div>;
+}
+
+
+export function ClientTicker({companies}:{companies:Content['companies']}){
+ const root=useRef<HTMLDivElement>(null),sync=useRef<()=>void>(()=>{}),manual=useRef(false);const [paused,setPaused]=useState(false);
+ useEffect(()=>{manual.current=paused;sync.current();},[paused]);
+ useGSAP(()=>{const element=root.current!;const media=gsap.matchMedia();media.add('(prefers-reduced-motion: no-preference)',()=>{let visible=false,hover=false,focus=false;const tween=gsap.fromTo(element.querySelector('.client-track'),{xPercent:-50},{xPercent:0,duration:52,repeat:-1,ease:'none',paused:true});const update=()=>{tween.paused(!visible||hover||focus||manual.current||document.hidden);};sync.current=update;const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();});observer.observe(element);const enter=()=>{hover=true;update();},leave=()=>{hover=false;update();},focusIn=()=>{focus=true;update();},focusOut=(e:FocusEvent)=>{focus=element.contains(e.relatedTarget as Node);update();};element.addEventListener('pointerenter',enter);element.addEventListener('pointerleave',leave);element.addEventListener('focusin',focusIn);element.addEventListener('focusout',focusOut);document.addEventListener('visibilitychange',update);return()=>{observer.disconnect();element.removeEventListener('pointerenter',enter);element.removeEventListener('pointerleave',leave);element.removeEventListener('focusin',focusIn);element.removeEventListener('focusout',focusOut);document.removeEventListener('visibilitychange',update);sync.current=()=>{};};});return()=>media.revert();},{scope:root});
+ if(!companies?.length)return null;
+ return <div className="client-ticker" ref={root}><div className="ticker-window"><div className="client-track">{[0,1].map(group=><div className="client-track-group" key={group} aria-hidden={group===1?true:undefined}>{[0,1,2].map(repeat=>companies.map(company=>{const duplicate=group>0||repeat>0;const label=<><span className="ticker-mark" aria-hidden="true"><Workflow size={25}/></span><span>{company.name}</span><ArrowUpRight size={22} aria-hidden="true"/></>;return duplicate?<span className="ticker-company ticker-duplicate" aria-hidden="true" key={`${repeat}-${company.id}`}>{label}</span>:<a className="ticker-company" key={company.id} href={safeWebsite(company.url)||hrefFor('/clients')} target={safeWebsite(company.url)?'_blank':undefined} rel="noopener noreferrer">{label}</a>;}))}</div>)}</div></div><button className="ticker-toggle" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?<Play size={15}/>:<Pause size={15}/>}<span>{paused?'Resume scrolling':'Pause scrolling'}</span></button></div>;
+}
+
+export function ReviewSamples(){return <section className="section reviews-section" aria-labelledby="reviews-heading"><div className="section-title-row"><h2 id="reviews-heading">Good work.<br/>Happy conversations.</h2><MessageSquare className="reviews-heading-icon" size={42} aria-hidden="true"/></div><p className="reviews-disclosure">Sample comments for this layout. Real client reviews will be added with permission.</p><div className="review-grid">{[['Website project','“A clear website that makes it easy to find our services.”'],['Business software','“One place for the work our team used to manage in separate files.”'],['Working together','“Simple explanations and a clear view of the next step.”']].map(([title,quote])=><figure className="review-sample tilt-card" key={title}><Quote size={29} aria-hidden="true"/><blockquote>{quote}</blockquote><figcaption><span>{title}</span><small>Sample feedback — not a client review</small></figcaption></figure>)}</div></section>;}
+
+export function FounderBackdrop(){return <div className="founder-backdrop" aria-hidden="true"><div className="founder-wash wash-one"/><div className="founder-wash wash-two"/><Code2 className="founder-float float-code"/><Workflow className="founder-float float-flow"/><MessageSquare className="founder-float float-chat"/></div>;}

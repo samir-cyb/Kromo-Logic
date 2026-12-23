@@ -1,0 +1,16 @@
+/* Bangla letters need more line height and no tight tracking. */
+html[lang=bn] .site :is(h1,h2,h3,h4,.page-title), html[lang=bn] .story-intro h2 { letter-spacing: 0 !important; line-height: 1.35; }
+html[lang=bn] .site .page-title { line-height: 1.28; }
+html[lang=bn] .site .title-line { padding-block: .07em; margin-block: -.04em; }
+html[lang=bn] .site :is(p,li) { line-height: 1.75; }
+html[lang=bn] .site { word-break: normal; overflow-wrap: break-word; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 11px; flex-shrink: 0; }
+.cta-actions .button { gap: 10px; }
+.bottom-cta .cta-actions .button-dark { background: #0b2234; color: #eff8ff; border-color: #0b2234; }
+.bottom-cta .cta-actions .button-dark:hover { background: #143a56; color: #fff; }
+.bottom-cta .cta-actions .button-whatsapp { background: #0d7a3c; border-color: #0d7a3c; color: #fff; }
+.bottom-cta .cta-actions .button-whatsapp:hover { background: #09602f; }
+.site-footer .footer-top a { display: flex; align-items: center; gap: 7px; }
+@media (max-width: 650px) { .cta-actions { width: 100%; flex-direction: column; } .cta-actions .button { justify-content: center; } }
+html[lang=bn] .opening-intro .opening-copy h2 { letter-spacing: 0 !important; line-height: 1.32; }
+html[lang=bn] .opening-intro.opening-fx-on .opening-line > .ow { padding: .08em .02em .16em; margin-top: -.08em; margin-bottom: -.16em; }

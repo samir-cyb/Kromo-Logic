@@ -1,0 +1,9 @@
+{
+  "home": {"title": "Websites, Apps & Marketing", "description": "Kromo Logic builds websites, apps and business software in Bangladesh, and helps you get more customers. Easy words, in Bangla or English.", "bn": {"title": "ওয়েবসাইট, অ্যাপ ও মার্কেটিং", "description": "বাংলাদেশের Kromo Logic ওয়েবসাইট, অ্যাপ ও ব্যবসার সফটওয়্যার বানায় এবং আরও কাস্টমার পেতে সাহায্য করে।"}},
+  "services": {"title": "Services", "description": "Find your problem and see the answer: website, online shop, app, business software, automatic work, AI helper, Facebook, ads and Google.", "bn": {"title": "সার্ভিস", "description": "আপনার সমস্যা খুঁজুন, সমাধান দেখুন: ওয়েবসাইট, অনলাইন শপ, অ্যাপ, সফটওয়্যার, অটোমেটিক কাজ, AI সহকারী, ফেসবুক, বিজ্ঞাপন ও গুগল।"}},
+  "software": {"title": "Our Work", "description": "See real websites, apps and business software made by the Kromo Logic team.", "bn": {"title": "আমাদের কাজ", "description": "Kromo Logic টিমের বানানো ওয়েবসাইট, অ্যাপ ও সফটওয়্যার দেখুন।"}},
+  "clients": {"title": "Clients", "description": "Businesses we work with. Visit their websites.", "bn": {"title": "ক্লায়েন্ট", "description": "যাদের সাথে আমাদের কাজ। তাদের ওয়েবসাইট দেখুন।"}},
+  "about": {"title": "About Us", "description": "Meet the two founders of Kromo Logic, a small team in Bangladesh.", "bn": {"title": "আমাদের কথা", "description": "বাংলাদেশের ছোট টিম Kromo Logic-এর দুই প্রতিষ্ঠাতার সাথে পরিচিত হন।"}},
+  "contact": {"title": "Contact Us", "description": "Write your name and what you need. Send it to Kromo Logic on WhatsApp.", "bn": {"title": "যোগাযোগ", "description": "আপনার নাম আর কী দরকার লিখুন। WhatsApp-এ Kromo Logic-কে পাঠান।"}},
+  "admin": {"title": "Admin", "description": "Local content admin."}
+}

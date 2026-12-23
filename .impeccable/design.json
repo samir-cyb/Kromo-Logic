@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T09:43:41.604608+00:00",
+  "title": "Design System: Orbit Forge",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Sculptural display",
+        "purpose": "Primary website headline."
+      }
+    },
+    "motion": [
+      {
+        "name": "story",
+        "value": "5.8s",
+        "purpose": "Manual tasks become one system, then doors reveal the site."
+      },
+      {
+        "name": "entrance",
+        "value": "expo.out",
+        "purpose": "GSAP page title and device entrances."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "650px"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "intro-system",
+        "value": "0 25px 50px #5e346d35",
+        "purpose": "Depth for the connected system in the opening story."
+      },
+      {
+        "name": "device-label",
+        "value": "0 10px 24px #08060d33",
+        "purpose": "Subtle depth for hero device labels."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main invitation on the dark website.",
+      "html": "<button class=\"ds-primary\">Tell us what you need</button>",
+      "css": ".ds-primary{background:#d3b9f1;color:#2a1938;border:0;border-radius:10px;padding:16px 22px;font:650 14px \"Manrope Variable\",sans-serif;cursor:pointer}.ds-primary:hover{background:#e2cef5}.ds-primary:focus-visible{outline:2px solid #a67bd9;outline-offset:6px}"
+    },
+    {
+      "name": "Dark action",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Action on the lavender contact surface.",
+      "html": "<button class=\"ds-dark\">Talk to us</button>",
+      "css": ".ds-dark{background:#24172f;color:#f7f1ff;border:0;border-radius:10px;padding:16px 22px;font:650 14px \"Manrope Variable\",sans-serif;cursor:pointer}.ds-dark:hover{background:#453052} .ds-dark:focus-visible{outline:2px solid #a67bd9;outline-offset:6px}"
+    },
+    {
+      "name": "Admin field",
+      "kind": "input",
+      "description": "Editable content field.",
+      "html": "<label class=\"ds-label\">Company name<input class=\"ds-field\" value=\"Orbit Forge\"></label>",
+      "css": ".ds-label{display:block;color:#30283c;font:600 12px \"Manrope Variable\",sans-serif}.ds-field{box-sizing:border-box;width:100%;display:block;margin-top:9px;background:#fcfbfd;color:#45344f;border:1px solid #dcd3e5;border-radius:7px;padding:12px 13px;font:400 13px \"Manrope Variable\",sans-serif}.ds-field:focus-visible{outline:2px solid #9b72ca;outline-offset:3px}"
+    },
+    {
+      "name": "Project category",
+      "kind": "custom",
+      "description": "Plain, readable portfolio category.",
+      "html": "<span class=\"ds-category\">Online platform</span>",
+      "css": ".ds-category{display:inline-block;color:#c7afd9;font:400 12px \"Manrope Variable\",sans-serif}"
+    },
+    {
+      "name": "Admin panel",
+      "kind": "card",
+      "description": "Quiet, outlined content container.",
+      "html": "<section class=\"ds-card\"><h2>Your expertise</h2><p>Keep the promise clear and practical.</p></section>",
+      "css": ".ds-card{background:white;color:#30283c;border:1px solid #e6e0ec;border-radius:13px;padding:27px;font-family:\"Manrope Variable\",sans-serif}.ds-card h2{font-size:18px;font-weight:600;letter-spacing:-.025em;margin:0}.ds-card p{color:#746380;font-size:12px;line-height:1.9;margin:12px 0 0}"
+    },
+    {
+      "name": "Studio navigation",
+      "kind": "nav",
+      "description": "Selected navigation in the dark admin rail.",
+      "html": "<nav class=\"ds-nav\"><button>Overview</button><button>Content</button></nav>",
+      "css": ".ds-nav{background:#1d1828;padding:16px;display:grid;gap:6px}.ds-nav button{background:transparent;color:#c9bbd7;border:0;border-radius:9px;padding:13px 15px;text-align:left;font:400 13px \"Manrope Variable\",sans-serif}.ds-nav button:first-child{background:#d4c0ec;color:#30203e} .ds-nav button:focus-visible{outline:2px solid #a67bd9;outline-offset:4px} .ds-nav button:hover{background:#2d2439;color:#efe8f9}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Software you can understand.",
+    "overview": "A clear, premium business website for Bangladesh. Deep plum and lavender remain the identity, but practical device and project imagery replaces abstract rings. Plain English, Bangla help text and obvious navigation lead the design.",
+    "keyCharacteristics": [
+      "Service-related 3D devices and a brief, skippable story.",
+      "Clear pages and easy public language.",
+      "Real project screenshots and working project links."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use simple English and helpful Bangla text.",
+      "Do make each page and action easy to find.",
+      "Do use real project previews and the exact supplied links.",
+      "Do keep motion skippable and reduced-motion aware."
+    ],
+    "donts": [
+      "Don't add decorative rings or circular sculptures.",
+      "Don't invent testimonials, customer metrics or client relationships.",
+      "Don't describe local storage as a connected production system."
+    ]
+  }
+}

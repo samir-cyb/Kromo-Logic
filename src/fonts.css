@@ -1,0 +1,4 @@
+/* Hind Siliguri (OFL), Bengali characters only. Latin text keeps using Manrope and Inter. */
+@font-face{font-family:'Kromo Bangla';font-style:normal;font-display:swap;font-weight:400;src:url('./assets/fonts/hind-siliguri-bengali-400-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Kromo Bangla';font-style:normal;font-display:swap;font-weight:500 600;src:url('./assets/fonts/hind-siliguri-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Kromo Bangla';font-style:normal;font-display:swap;font-weight:650 900;src:url('./assets/fonts/hind-siliguri-bengali-700-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}

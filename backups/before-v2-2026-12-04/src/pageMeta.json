@@ -1,0 +1,9 @@
+{
+  "home": { "title": "Development & Digital Marketing", "description": "Kromo Logic builds websites, apps and business software in Bangladesh, and helps customers find you with digital marketing." },
+  "services": { "title": "Our Services", "description": "Websites, online stores, mobile apps, business software, automation, AI assistants, social media, online ads and Google search help." },
+  "software": { "title": "Our Software", "description": "See real websites, apps and business software built by the Kromo Logic team, with links to each project." },
+  "clients": { "title": "Clients & Ventures", "description": "Meet the businesses connected to the work of Kromo Logic and visit their websites." },
+  "about": { "title": "About Us", "description": "Meet the two founders of Kromo Logic, a Bangladesh-based team for development and digital marketing." },
+  "contact": { "title": "Contact Us", "description": "Tell Kromo Logic what your business needs. Write in Bangla or English and get a clear plan." },
+  "admin": { "title": "Admin", "description": "Local content admin." }
+}

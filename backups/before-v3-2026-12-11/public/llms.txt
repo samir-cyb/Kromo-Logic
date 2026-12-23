@@ -1,0 +1,19 @@
+# Kromo Logic
+
+> A Bangladesh-based team working on development and digital marketing for businesses. Enquiries can be written in Bangla or English.
+
+## Services
+- Websites and online stores
+- Mobile and desktop apps
+- Business software (sales, stock, invoices, customers, team)
+- Work automation
+- AI assistants
+- Updates and support
+- Social media, online ads and Google search help (advertising budget is separate)
+
+## Pages
+- [Services](/services)
+- [Our software](/software)
+- [Clients and ventures](/clients)
+- [About us](/about)
+- [Contact](/contact)
