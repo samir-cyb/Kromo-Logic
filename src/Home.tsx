@@ -10,6 +10,7 @@ import { projectDetails } from './projectDetails';
 import Intro from './Intro';
 import Brand from './Brand';
 import Header, { pages } from './Header';
+import Chat from './chat/Chat';
 import { WorkspaceLead } from './KromoHome';
 import HeroDeck from './HeroDeck';
 import DeviceStage from './DeviceStage';
@@ -255,6 +256,7 @@ export function Home({ content: source, path = '/', search = '' }: { content: Co
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {content.name}</span><div>{path === '/' ? <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'instant' }); setRevealed(false); setIntro(true); }}><Play size={13} />{t('Watch intro again', 'শুরুর গল্পটা আবার দেখুন')}</button> : <a href={hrefFor('/?intro=1')}><Play size={13} />{t('Watch intro again', 'শুরুর গল্পটা আবার দেখুন')}</a>}<a href={adminHref}>Admin</a></div></div>
       </footer>
+      {!intro && <Chat />}
     </div>
   </div>;
 }
