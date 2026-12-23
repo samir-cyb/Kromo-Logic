@@ -5,7 +5,7 @@ import { useLang } from '../i18n';
 import { projectDetails } from '../projectDetails';
 import { WHATSAPP_DISPLAY } from '../siteConfig';
 import { whatsappLink } from '../send';
-import { fixedAnswer, known, limit, matchQuestion, topics } from './guide.js';
+import { fixedAnswer, known, limit, matchQuestion, topics, wantsBangla } from './guide.js';
 import './chat.css';
 
 function Bot({ id }: { id: string }) {
@@ -27,7 +27,7 @@ function Bot({ id }: { id: string }) {
   </svg>;
 }
 
-type Turn = { question: string; topic: string; bn: boolean };
+type Turn = { question: string; topic: string; answer?: string; bn: boolean };
 
 function Reply({ turn, close }: { turn: Turn; close: () => void }) {
   const { hrefFor } = useLang();
@@ -44,28 +44,29 @@ function Reply({ turn, close }: { turn: Turn; close: () => void }) {
     : path === '/software' ? (bn ? 'আমাদের কাজ' : 'Our projects')
     : path === '/clients' ? (bn ? 'আমাদের গ্রাহক' : 'Our clients') : (bn ? 'আমাদের পরিচয়' : 'About us');
   return <div className="kl-answer" lang={bn ? 'bn' : 'en'}>
-    {message}
+    {turn.answer || message}
     <a href={hrefFor(path)} onClick={close}>{link}<ArrowUpRight size={15}/></a>
     {contact && topic !== 'private' && <a href={whatsappLink(bn ? 'হ্যালো, কাজ নিয়ে কথা বলতে চাই।' : 'Hello Kromo Logic, I’d like to discuss a project.')} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_DISPLAY}<ArrowUpRight size={15}/></a>}
   </div>;
 }
 
-async function resolveTopic(question: string, previous: string | undefined, signal: AbortSignal) {
+async function resolveTopic(question: string, previous: string | undefined, signal: AbortSignal, bn: boolean): Promise<{ topic: string; answer?: string }> {
   const fixed = fixedAnswer(question);
-  if (fixed) return fixed;
+  if (fixed) return { topic: fixed };
   if (location.protocol !== 'file:') {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, previous }), signal,
+        body: JSON.stringify({ question, previous, bn }), signal,
       });
       if (response.ok) {
-        const { topic } = await response.json();
-        return known(topic) ? topic : 'unknown';
+        const { topic, answer, source } = await response.json();
+        if (!known(topic)) return { topic: 'unknown' };
+        return { topic, answer: source === 'gemini' && typeof answer === 'string' ? answer : undefined };
       }
     } catch { /* Offline, timed out or static hosting. */ }
   }
-  return matchQuestion(question);
+  return { topic: matchQuestion(question) };
 }
 
 export default function Chat() {
@@ -117,12 +118,12 @@ export default function Chat() {
     const shown = fixedAnswer(question) === 'private' ? t('Personal details hidden', 'ব্যক্তিগত তথ্য লুকানো হয়েছে') : question;
     setWaiting(shown);
     if (!shortcut) setDraft('');
-    const topic = shortcut || await resolveTopic(question, turns.at(-1)?.topic, controller.signal);
+    const bn = lang === 'bn' || wantsBangla(question);
+    const result = shortcut ? { topic: shortcut } : await resolveTopic(question, turns.at(-1)?.topic, controller.signal, bn);
     window.clearTimeout(timer);
     if (pending.current !== controller) return;
     pending.current = null;
-    const bn = lang === 'bn' || /[\u0980-\u09ff]/.test(question);
-    setTurns(old => [...old.slice(-19), { question: shown, topic, bn }]);
+    setTurns(old => [...old.slice(-19), { question: shown, ...result, bn }]);
     setWaiting('');
   }
 
