@@ -22,7 +22,7 @@ test('public guide covers services, projects, limits and Bangla', () => {
     ['How much for Google ads?', 'adQuote'], ['লাইসেন্সের খরচ কত?', 'licenseQuote'],
     ['I am a shop owner and need inventory software', 'software'],
     ['আপনারা কি কি কাজ করেন?', 'services'], ['Who won the World Cup?', 'unknown'],
-    ['Trade license', 'licenses'], ['Google ads', 'ads'], ['TableMint', 'tablemint'],
+    ['Trade license', 'licenses'], ['Google ads', 'ads'], ['Dinevela', 'dinevela'],
     ['Who won the election?', 'unknown'], ['How much for a site?', 'quote'],
     ['who is samir?', 'samir'], ['who is sejan?', 'shezan'], ['how many members you have', 'headcount'],
     ['amr ekta website lagbe koto tk lagbe?', 'webQuote'], ['amr software lagbe. kivabe ki korbo?', 'startSoftware'],

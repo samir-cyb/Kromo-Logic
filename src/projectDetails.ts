@@ -35,11 +35,11 @@ export const projectDetails: Record<string, ProjectDetail> = {
       'Aeon Home-এর কর্মীরা কার কী কাজ বাকি আছে তা দেখতে পারেন। যাঁদের কাজ করছেন তাঁদের তথ্য আর রোজকার কাজের হিসাবও এখানে রাখেন।'
     ]
   },
-  tablemint: {
+  dinevela: {
     service: 'automation',
     title: ['QR Menu and Restaurant Ordering System', 'ফোনে খাবার দেখার ও অর্ডার দেওয়ার ব্যবস্থা'],
     description: [
-      'With Tablemint, guests scan the QR code at their table to see the menu and order on their phones. Kitchen staff see incoming orders and the table they came from.',
+      'With Dinevela, guests scan the QR code at their table to see the menu and order on their phones. Kitchen staff see incoming orders and the table they came from.',
       'টেবিলের কোডটা ফোনে স্ক্যান করলে খাবারের তালিকা খুলে যায়। অতিথি অর্ডার দিলেই রান্নাঘরে দেখা যায় কোন টেবিল থেকে কী চেয়েছেন।'
     ]
   }

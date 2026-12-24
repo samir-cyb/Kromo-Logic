@@ -76,7 +76,7 @@ async function emit(path, lang) {
     '<!doctype html><html lang="' + lang + '" data-site-origin="' + escape(origin) + '"><head>',
     '<meta charset="UTF-8">', localRedirect,
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-    '<meta name="theme-color" content="#020507"><link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    '<meta name="theme-color" content="#020507"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
     head, styles, preloads, boot,
     '<noscript><style>.lang-toggle,.ask,.contact-form-panel form,.portfolio-toolbar,.need-toggle{display:none}.need-info *{animation:none!important}</style></noscript>',
     '</head><body style="margin:0;background:#020507">', fallback, '<div id="root">', body, '</div></body></html>'

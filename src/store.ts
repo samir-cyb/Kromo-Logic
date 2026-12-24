@@ -5,7 +5,7 @@ import utsobImage from './assets/projects/utsobx.jpg';
 import justiceImage from './assets/projects/justicelink.jpg';
 import designImage from './assets/projects/design-source.jpg';
 import aeonImage from './assets/projects/aeon-home.jpg';
-import tablemintImage from './assets/projects/tablemint.jpg';
+import dinevelaImage from './assets/projects/dinevela.jpg';
 export type Service = { id: string; title: string; description: string; tags: string[] };
 export type Project = { id: string; title: string; category: string; description: string; style: 'commerce' | 'workspace' | 'assistant' };
 export type Software = { id: string; title: string; summary: string; category: string; features: string[]; image: string; url: string; status: 'Live' | 'Demo' | 'In progress' };
@@ -25,7 +25,7 @@ export const defaults: Content = {
     project('justicelink-bd', 'JusticeLink BD', 'Mobile app', justiceImage, 'https://justicelinkbduser.netlify.app/#/login'),
     project('design-source', 'Design Source', 'Website', designImage, 'https://designsourceweb.netlify.app/'),
     project('aeon-home', 'Aeon Home', 'ERP software', aeonImage, 'https://aeonhome.netlify.app/'),
-    project('tablemint', 'Tablemint', 'SaaS product', tablemintImage, 'https://tablemint.netlify.app/')
+    project('dinevela', 'Dinevela', 'SaaS product', dinevelaImage, 'https://dinevela.com/')
   ],
   companies: [{ id: 'design-source', name: 'Design Source', description: companyInfo['design-source'][0], kind: 'Client', url: 'https://designsourceweb.netlify.app/' }, { id: 'aeon-home', name: 'Aeon Home', description: companyInfo['aeon-home'][0], kind: 'To confirm', url: 'https://aeonhome.netlify.app/' }]
 };
@@ -52,6 +52,12 @@ export function validContent(value:unknown):value is Content {
     (c.companies===undefined||(Array.isArray(c.companies)&&c.companies.every(s=>s&&[s.id,s.name,s.description,s.url].every(str)&&['Client','Venture','To confirm'].includes(s.kind))));
 }
 function migrate(c:Content):Content {
+  // Preserve the owner's edits when moving existing saved portfolios to the new project ID.
+  if (c.software?.some(p => p.id === 'tablemint')) {
+    const hasNew = c.software.some(p => p.id === 'dinevela');
+    c = { ...c, software: c.software.filter(p => !hasNew || p.id !== 'tablemint').map(p =>
+      p.id !== 'tablemint' ? p : { ...p, id: 'dinevela', title: 'Dinevela', url: 'https://dinevela.com/', image: dinevelaImage }) };
+  }
   const legacyTitles=['Digital experiences','Business, connected','Less busywork. More possibility.'];
   const legacy=c.services.length===3&&c.services.every(s=>legacyTitles.includes(s.title));
   const currentServices=legacy?structuredClone(defaults.services):c.services;

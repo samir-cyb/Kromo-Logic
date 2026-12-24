@@ -27,7 +27,7 @@ The user supplied five completed-project links and basic descriptions:
 - JusticeLink BD: https://justicelinkbduser.netlify.app/#/login — mobile crime/corruption complaint app.
 - Design Source: https://designsourceweb.netlify.app/ — interior client company website.
 - Aeon Home: https://aeonhome.netlify.app/ — IT company ERP software.
-- Tablemint: https://tablemint.netlify.app/ — SaaS; its public page shows restaurant QR ordering and kitchen updates.
+- Dinevela: https://dinevela.com/ — SaaS; its public page shows restaurant QR ordering and kitchen updates.
 
 Public page screenshots captured in src/assets/projects/ are real previews, not invented product images. Aeon and JusticeLink show their public login screens; no account was accessed. Do not attribute Design Source's own customers or testimonials to Orbit Forge. No performance claims, project outcomes or testimonial quotes were supplied.
 

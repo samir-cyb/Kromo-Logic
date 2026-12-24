@@ -28,8 +28,8 @@ export const topics = {
     'আমরা ওয়েবসাইট, অনলাইন দোকান, অ্যাপ আর হিসাব রাখার সফটওয়্যার বানাই। পুরোনো অ্যাপ ঠিক করি। বারবার করতে হয় এমন কাজ সহজ করি। এআই, অনলাইনে প্রচার আর ব্যবসার কাগজপত্র নিয়েও সাহায্য করি। আপনার কী দরকার?', '/services'),
   marketing: answer('We plan Facebook and Instagram posts, run Facebook and Google ads and help people find you on Google Search and Maps. The ad budget is separate from our fee.',
     'আমরা ফেসবুক আর ইনস্টাগ্রামের জন্য পোস্ট বানাই। ফেসবুক আর গুগলে বিজ্ঞাপন চালাই। গুগলে খুঁজলে যেন আপনার দোকান পাওয়া যায়, সেই ব্যবস্থাও করি। বিজ্ঞাপনের খরচ আর আমাদের কাজের খরচ আলাদা।', '/services'),
-  projects: answer('Our work includes Utsob for events, JusticeLink BD for reporting crime and corruption, the Design Source website, Aeon Home for office work and Tablemint for restaurant orders. Which one would you like to see?',
-    'অনুষ্ঠানের জন্য Utsob, অভিযোগ জানানোর জন্য JusticeLink BD আর রেস্টুরেন্টের অর্ডারের জন্য Tablemint বানিয়েছি। আমাদের কাজের মধ্যে Design Source-এর ওয়েবসাইট আর অফিসের কাজের জন্য Aeon Home-ও আছে। কোনটা দেখতে চান?', '/software'),
+  projects: answer('Our work includes Utsob for events, JusticeLink BD for reporting crime and corruption, the Design Source website, Aeon Home for office work and Dinevela for restaurant orders. Which one would you like to see?',
+    'অনুষ্ঠানের জন্য Utsob, অভিযোগ জানানোর জন্য JusticeLink BD আর রেস্টুরেন্টের অর্ডারের জন্য Dinevela বানিয়েছি। আমাদের কাজের মধ্যে Design Source-এর ওয়েবসাইট আর অফিসের কাজের জন্য Aeon Home-ও আছে। কোনটা দেখতে চান?', '/software'),
   clients: answer('Design Source is an interior design client. We built a website where people can see their work and get in touch.',
     'আমাদের একজন গ্রাহক Design Source। তাঁরা ঘর আর অফিস সাজান। তাঁদের কাজ দেখে মানুষ যেন সহজে যোগাযোগ করতে পারেন, সেজন্য আমরা ওয়েবসাইট বানিয়েছি।', '/clients'),
   process: answer('First, tell us what’s taking up your time. We agree on the work, price and timing before we start. You see the work as we build it. Then we test it and show you how to use it.',
@@ -63,7 +63,7 @@ export const topics = {
   'justicelink-bd': { en: 'JusticeLink BD crime and corruption reporting app.' },
   'design-source': { en: 'Design Source interior design website.' },
   'aeon-home': { en: 'Aeon Home ERP for an IT team.' },
-  tablemint: { en: 'Tablemint QR menus and restaurant orders.' },
+  dinevela: { en: 'Dinevela QR menus and restaurant orders.' },
 };
 export const known = id => typeof id === 'string' && Object.hasOwn(topics, id);
 
@@ -103,7 +103,7 @@ const rules = [
   ['goal', /goal|mission|vision|purpose|motivation|why (did|do) you|লক্ষ্য|উদ্দেশ্য|স্বপ্ন/],
   ['location', /where are you|based|location|abroad|overseas|language|কোথায়|কোথায়|বিদেশ|ভাষা/],
   ['process', /process|how (do|can) (we|i) start|how (do )?you work|get started|শুরু|কীভাবে কাজ|কিভাবে কাজ/],
-  ['utsob', /uts[oa]b|উৎসব/], ['tablemint', /table ?mint|টেবিলমিন্ট/],
+  ['utsob', /uts[oa]b|উৎসব/], ['dinevela', /dine ?vela|\u09a1\u09be\u0987\u09a8\u09ad\u09c7\u09b2\u09be|table ?mint|টেবিলমিন্ট/],
   ['aeon-home', /aeon ?home|এওন হোম/], ['design-source', /design ?source|ডিজাইন সোর্স/],
   ['justicelink-bd', /justice ?link|জাস্টিসলিংক/],
   ['clients', /clients|ventures|গ্রাহক কারা|কাদের সঙ্গে/],

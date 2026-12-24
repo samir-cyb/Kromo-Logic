@@ -15,7 +15,7 @@ export const earlierProjects: Record<string, { summary: string; features: string
   'justicelink-bd': { summary: 'A mobile app for reporting crime and corruption.', features: ['Crime and corruption complaints','A clear reporting process','A mobile-first experience'] },
   'design-source': { summary: 'A company website that shows interior design services and completed work.', features: ['Company and service pages','Project gallery','Contact and booking information'] },
   'aeon-home': { summary: 'Software for an IT company to manage projects, tasks, and daily work.', features: ['Projects and site tasks','Client records','Daily work reports'] },
-  'tablemint': { summary: 'Restaurant guests scan a QR code to see the menu and place orders.', features: ['QR menus and ordering','Kitchen order board','Restaurant team tools'] },
+  'dinevela': { summary: 'Restaurant guests scan a QR code to see the menu and place orders.', features: ['QR menus and ordering','Kitchen order board','Restaurant team tools'] },
 };
 export const earlierCompanies: Record<string, string> = {
   'design-source': 'An interior design company. Our work includes its company website.',

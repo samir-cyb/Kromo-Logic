@@ -24,7 +24,8 @@ export const adminHref = hrefFor('/admin');
 
 export function getRoute() {
   const params = new URLSearchParams(location.search);
-  const id = params.get('project');
+  const project = params.get('project');
+  const id = project === 'tablemint' ? 'dinevela' : project;
   if (directFile && params.get('view') === 'admin') return '/admin';
   const page = params.get('page') || 'home';
   const path = directFile ? (page === 'home' ? '/' : '/' + page)

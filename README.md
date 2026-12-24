@@ -65,7 +65,7 @@ GSAP scenes use scoped cleanup; expensive effects respect reduced motion. The sc
 - Contact: `/contact` or `contact.html`.
 - Admin: `/admin` or `admin.html`.
 
-Each software card has its own detail page. The portfolio contains the five links supplied by the owner: Utsob, JusticeLink BD, Design Source, Aeon Home and Tablemint. Real public previews were captured in `src/assets/projects/`; no private account was opened. Login-page images are labelled public previews. The exact JusticeLink login fragment is preserved.
+Each software card has its own detail page. The portfolio contains the five links supplied by the owner: Utsob, JusticeLink BD, Design Source, Aeon Home and Dinevela. Real public previews were captured in `src/assets/projects/`; no private account was opened. Login-page images are labelled public previews. The exact JusticeLink login fragment is preserved.
 
 Admin > Software is where you add built software, edit its name/description/features/link, upload its screenshot, and save it to the public portfolio. Admin > Companies edits client/venture descriptions, relationships and links. Aeon Home's exact relationship label is left unconfirmed until the owner sets it. No testimonials or results are invented.
 
