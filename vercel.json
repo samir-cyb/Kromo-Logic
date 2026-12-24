@@ -6,6 +6,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "kromo-logic-vercel.vercel.app"
+        }
+      ],
+      "destination": "https://www.kromologic.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/software/tablemint",
       "destination": "/software/dinevela",
       "permanent": true
