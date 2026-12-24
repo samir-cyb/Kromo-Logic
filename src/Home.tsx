@@ -1,3 +1,4 @@
+import { founders as profiles } from './founders';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { gsap } from 'gsap';
@@ -145,8 +146,8 @@ function ClientsPage({ content }: { content: Content }) {
 }
 
 type Link = [typeof Globe, string, string];
-const samirLinks: Link[] = [[Globe, 'website', 'https://samir-cyb.github.io/Redwan-Ahamad-Samir/'], [Linkedin, 'LinkedIn', 'https://www.linkedin.com/in/ras200/'], [Github, 'GitHub', 'https://github.com/samir-cyb'], [GraduationCap, 'Google Scholar', 'https://scholar.google.com/citations?hl=en&user=vkjEBMgAAAAJ'], [Fingerprint, 'ORCID', 'https://orcid.org/0009-0008-3446-0845']];
-const shezanLinks: Link[] = [[Globe, 'website', 'https://portfolio-nu-lyart-j22uilong5.vercel.app/'], [Linkedin, 'LinkedIn', 'https://www.linkedin.com/in/bahadur-zamn-shezan-633141261/'], [Github, 'GitHub', 'https://github.com/BzShezan'], [GraduationCap, 'Google Scholar', 'https://scholar.google.com/citations?user=17FIic0AAAAJ']];
+const samirLinks: Link[] = [[Globe, 'website', profiles.samir.url], [Linkedin, 'LinkedIn', profiles.samir.profiles.linkedin], [Github, 'GitHub', profiles.samir.profiles.github], [GraduationCap, 'Google Scholar', profiles.samir.profiles.scholar], [Fingerprint, 'ORCID', profiles.samir.profiles.orcid]];
+const shezanLinks: Link[] = [[Globe, 'website', profiles.shezan.url], [Linkedin, 'LinkedIn', profiles.shezan.profiles.linkedin], [Github, 'GitHub', profiles.shezan.profiles.github], [GraduationCap, 'Google Scholar', profiles.shezan.profiles.scholar]];
 
 function FounderLinks({ person, links }: { person: string; links: Link[] }) {
   const { t } = useLang();
@@ -159,8 +160,8 @@ function FounderLinks({ person, links }: { person: string; links: Link[] }) {
 function AboutPage() {
   const { t } = useLang();
   const founders = [
-    { key: 'samir', name: 'Redwan Ahamad Samir', image: samirPortrait, height: 1536, width: 1024, role: t('Co-Founder & Technical Lead', 'সহপ্রতিষ্ঠাতা ও সফটওয়্যার তৈরির দায়িত্বে'), text: t('He builds the websites, apps, software and AI tools. He also tests them and fixes problems.', 'সামির ওয়েবসাইট আর অ্যাপ বানান। এআই দিয়ে বারবার করা কাজ সহজ করেন। অ্যাপ ঠিকমতো চলছে কি না, সেটাও দেখেন।'), focus: t('Building and automation', 'সফটওয়্যার বানান'), icon: Code2, links: <FounderLinks person="Samir" links={samirLinks} /> },
-    { key: 'shezan', name: 'Bahadur Zaman Shezan', image: shezanPortrait, height: 1195, width: 896, role: t('Co-Founder & Business Lead', 'সহপ্রতিষ্ঠাতা ও ব্যবসা উন্নয়নের দায়িত্বে'), text: t('He talks with clients and understands what they need. He also looks after plans and marketing.', 'কাজ নিয়ে প্রথমে শেজানের সঙ্গে কথা বলতে পারেন। আপনি কী চান, তিনি শুনবেন। কাজের পরিকল্পনা আর ব্যবসার প্রচারও তিনি দেখেন।'), focus: t('Clients and business growth', 'ক্লায়েন্টের সঙ্গে কথা বলেন'), icon: MessageSquare, links: <FounderLinks person="Shezan" links={shezanLinks} /> },
+    { key: 'samir', name: profiles.samir.name, image: samirPortrait, height: 1536, width: 1024, role: t(profiles.samir.jobTitle, 'সহপ্রতিষ্ঠাতা ও সফটওয়্যার তৈরির দায়িত্বে'), text: t('He builds the websites, apps, software and AI tools. He also tests them and fixes problems.', 'সামির ওয়েবসাইট আর অ্যাপ বানান। এআই দিয়ে বারবার করা কাজ সহজ করেন। অ্যাপ ঠিকমতো চলছে কি না, সেটাও দেখেন।'), focus: t('Building and automation', 'সফটওয়্যার বানান'), icon: Code2, links: <FounderLinks person="Samir" links={samirLinks} /> },
+    { key: 'shezan', name: profiles.shezan.name, image: shezanPortrait, height: 1195, width: 896, role: t(profiles.shezan.jobTitle, 'সহপ্রতিষ্ঠাতা ও ব্যবসা উন্নয়নের দায়িত্বে'), text: t('He talks with clients and understands what they need. He also looks after plans and marketing.', 'কাজ নিয়ে প্রথমে শেজানের সঙ্গে কথা বলতে পারেন। আপনি কী চান, তিনি শুনবেন। কাজের পরিকল্পনা আর ব্যবসার প্রচারও তিনি দেখেন।'), focus: t('Clients and business growth', 'ক্লায়েন্টের সঙ্গে কথা বলেন'), icon: MessageSquare, links: <FounderLinks person="Shezan" links={shezanLinks} /> },
   ];
   const promises = [
     { key: 'words', icon: Check, title: t('Easy words', 'যে ভাষায় সহজ লাগে, সে ভাষায় বলুন।'), text: t('We explain everything simply, in Bangla or English.', 'আমাদের সঙ্গে বাংলায় বা ইংরেজিতে কথা বলতে পারেন।') },

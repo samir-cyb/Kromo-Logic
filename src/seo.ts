@@ -1,3 +1,4 @@
+import { founders } from './founders';
 import type { Lang } from './i18n';
 import type { Content } from './store';
 import { localizeContent } from './catalog';
@@ -52,11 +53,22 @@ export function describePage(source: Content, path: string, lang: Lang, origin: 
   }
   const orgId = origin + '/#organization';
   const siteId = origin + '/#website';
+  // Keep the same person IDs on both language versions of the About page.
+  const people = Object.entries(founders).map(([key, person]) => ({
+    '@type': 'Person',
+    '@id': origin + '/about#' + key,
+    name: person.name,
+    jobTitle: person.jobTitle,
+    worksFor: { '@id': orgId },
+    url: person.url,
+    sameAs: Object.values(person.profiles),
+  }));
   const organization = {
     '@type': 'Organization', '@id': orgId, name, url: origin + '/', logo: origin + '/kromo-logic.png',
     address: { '@type': 'PostalAddress', addressCountry: 'BD' },
     contactPoint: { '@type': 'ContactPoint', telephone: '+' + WHATSAPP_NUMBER, contactType: 'sales', availableLanguage: ['en', 'bn'] },
-    founder: ['Redwan Ahamad Samir', 'Bahadur Zaman Shezan'].map(person => ({ '@type': 'Person', name: person }))
+    founder: people.map(person => path === '/about' ? { '@id': person['@id'] }
+      : { '@type': 'Person', '@id': person['@id'], name: person.name })
   };
   const website = {
     '@type': 'WebSite', '@id': siteId, name, url: origin + '/', inLanguage: ['en', 'bn'], publisher: { '@id': orgId }
@@ -76,7 +88,10 @@ export function describePage(source: Content, path: string, lang: Lang, origin: 
           '@type': 'CreativeWork', name: p.title, url: link('/software/' + p.id) }));
     mainEntity = { '@type': 'ItemList', itemListElement: items.map((item, i) =>
       ({ '@type': 'ListItem', position: i + 1, item })) };
-  } else if (path === '/about') mainEntity = { '@id': orgId };
+  } else if (path === '/about') {
+    mainEntity = { '@id': orgId };
+    graph.push(...people);
+  }
   if (path !== '/') {
     const crumbs = [{ name: index ? 'প্রথম পাতা' : 'Home', item: link('/') }];
     if (project) crumbs.push({ name: index ? 'আমাদের কাজ' : 'Our work', item: link('/software') });
