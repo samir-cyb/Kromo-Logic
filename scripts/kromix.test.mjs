@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inbox, authentic } from '../server/kromix.js';
+import telegramHandler from '../api/telegram.js';
+import { inbox, authentic, setup } from '../server/kromix.js';
 import { fixedAnswer } from '../src/chat/guide.js';
 
 test('owner-only decisions, meeting conflicts, duplicate requests and custom answers', async () => {
@@ -47,4 +48,44 @@ test('owner-only decisions, meeting conflicts, duplicate requests and custom ans
   assert.equal((await app.status(three)).answer,'Could we start next month?');
   const broken=inbox({async read(){return {records:structuredClone(data)};},async save(r){data=r;}},async()=>{throw Error('offline');});
   assert.equal(await broken.submit({...body,key:'d'.repeat(32),kind:'question'},'ip'),'unavailable');
+});
+
+test('Telegram setup moves only our old webhook to the verified www address', async t => {
+  process.env.TELEGRAM_BOT_TOKEN='123:test';
+  process.env.VERCEL_ENV='production';
+  const origin='https://www.kromologic.com';
+  const previous='https://kromo-logic-vercel.vercel.app';
+  const target=origin+'/api/telegram';
+  let registered='https://example.org/api/telegram';
+  let allowChange=false, writes=0;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    const method=url.split('/').pop();
+    let result;
+    if (method==='getMe') result={username:'Kromo_Logic_bot'};
+    else if (method==='getWebhookInfo') result={url:registered};
+    else {
+      assert.equal(method,'setWebhook');
+      writes++;
+      const body=JSON.parse(init.body);
+      assert.equal(body.url,target);
+      assert.ok(authentic(body.secret_token));
+      assert.ok(!body.drop_pending_updates);
+      assert.deepEqual(body.allowed_updates,['message','callback_query']);
+      if (allowChange) registered=body.url;
+      result=true;
+    }
+    return Response.json({ok:true,result});
+  });
+  const post=(origin,host)=>telegramHandler({method:'POST',headers:{origin,host},query:{setup:'1'}},{
+    setHeader(){}, status(code){return {end:()=>code};}, json(body){return body.state;}
+  });
+  assert.equal(await post(previous,'www.kromologic.com'),403);
+  assert.equal(await post(origin,'other.example'),403);
+  assert.equal(await setup(),'another_webhook');
+  assert.equal(writes,0);
+  registered=previous+'/api/telegram';
+  assert.equal(await setup(),'webhook_unverified');
+  allowChange=true;
+  assert.equal(await post(origin,'www.kromologic.com'),'connected');
+  assert.equal(registered,target);
 });

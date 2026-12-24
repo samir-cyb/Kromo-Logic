@@ -11,7 +11,10 @@ const validId = /^[a-f0-9]{32}$/;
 const ownerId = () => process.env.TELEGRAM_OWNER_ID?.trim();
 const token = () => process.env.TELEGRAM_BOT_TOKEN?.trim();
 const secret = () => createHmac('sha256', token()).update('kromix:webhook:v1').digest('hex');
-const webhook = 'https://kromo-logic-vercel.vercel.app/api/telegram';
+export const productionOrigin = 'https://www.kromologic.com';
+const webhook = productionOrigin + '/api/telegram';
+// Only migrate the exact previous production webhook. Never take over another bot integration.
+const previousWebhook = 'https://kromo-logic-vercel.vercel.app/api/telegram';
 export const ready = () => !!(token() && /^[1-9]\d{4,15}$/.test(ownerId()) && process.env.BLOB_READ_WRITE_TOKEN);
 const nowBD = date => new Date(date).toLocaleString('en-GB', { timeZone:'Asia/Dhaka', dateStyle:'medium', timeStyle:'short' }) + ' Dhaka';
 
@@ -164,8 +167,10 @@ export async function setup() {
   const bot = await telegram('getMe',{});
   if (bot.username?.toLowerCase()!=='kromo_logic_bot') return 'wrong_bot';
   const current = await telegram('getWebhookInfo',{});
-  if (current.url && current.url!==webhook) return 'another_webhook';
+  if (current.url && current.url!==webhook && current.url!==previousWebhook) return 'another_webhook';
   await telegram('setWebhook',{url:webhook, secret_token:secret(), allowed_updates:['message','callback_query']});
+  const registered = await telegram('getWebhookInfo',{});
+  if (registered.url!==webhook) return 'webhook_unverified';
   setupTime=Date.now();
   return 'connected';
 }
